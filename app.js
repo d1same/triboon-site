@@ -1,7 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
 
-  // Toast helper
   let toastTimer = 0;
   function showToast(msg) {
     const el = $('toast');
@@ -9,10 +8,10 @@
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2000);
   }
 
-  // Mobile nav toggle
+  // Mobile nav
   const menuBtn = $('menuBtn');
   const mobileNav = $('mobileNav');
   if (menuBtn && mobileNav) {
@@ -29,15 +28,15 @@
     });
   }
 
-  // Hero screenshot switcher
+  // Stage screenshot switcher
   const heroShot = $('heroShot');
   const heroMediaBtn = $('heroMediaBtn');
   const heroCaption = $('heroScreenCaption');
-  const shotTabs = [...document.querySelectorAll('.shotTab')];
+  const stageTabs = [...document.querySelectorAll('.stageTab')];
   let currentShot = {
     src: '/assets/screenshots/home.webp',
-    caption: 'Home · Quiet Graphite',
-    alt: 'Triboon Home screen in Quiet Graphite theme',
+    caption: 'Home — Continue Watching and curated rows',
+    alt: 'Triboon Home screen in Quiet Graphite',
   };
 
   function selectShot(btn) {
@@ -46,7 +45,7 @@
     const alt = btn.dataset.alt || caption;
     const isPhone = btn.dataset.phone === 'true';
     currentShot = { src, caption, alt };
-    shotTabs.forEach((t) => {
+    stageTabs.forEach((t) => {
       const active = t === btn;
       t.classList.toggle('active', active);
       t.setAttribute('aria-selected', String(active));
@@ -58,7 +57,7 @@
     if (heroCaption) heroCaption.textContent = caption;
     if (heroMediaBtn) heroMediaBtn.classList.toggle('isPhone', isPhone);
   }
-  shotTabs.forEach((btn) => btn.addEventListener('click', () => selectShot(btn)));
+  stageTabs.forEach((btn) => btn.addEventListener('click', () => selectShot(btn)));
 
   // Lightbox
   const lightbox = $('lightbox');
@@ -72,10 +71,8 @@
     lightbox.hidden = false;
   }
   if (heroMediaBtn) heroMediaBtn.addEventListener('click', () => openLightbox(currentShot.src, currentShot.caption));
-  const heroZoomBtn = $('heroZoomBtn');
-  if (heroZoomBtn) heroZoomBtn.addEventListener('click', () => openLightbox(currentShot.src, currentShot.caption));
-  document.querySelectorAll('.shotCard[data-zoom]').forEach((card) => {
-    card.addEventListener('click', () => openLightbox(card.dataset.zoom, card.dataset.caption));
+  document.querySelectorAll('[data-zoom]').forEach((el) => {
+    el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.caption));
   });
 
   // ElfHosted modal
@@ -99,17 +96,17 @@
   });
 
   // Self-host install tabs
-  const codeTabs = [...document.querySelectorAll('.codeTab')];
-  const codePanels = [...document.querySelectorAll('.codePanel')];
-  codeTabs.forEach((tab) => {
+  const tabBtns = [...document.querySelectorAll('.tabBtn')];
+  const tabPanels = [...document.querySelectorAll('.tabPanel')];
+  tabBtns.forEach((tab) => {
     tab.addEventListener('click', () => {
       const targetId = tab.dataset.panel;
-      codeTabs.forEach((t) => {
+      tabBtns.forEach((t) => {
         const on = t === tab;
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', String(on));
       });
-      codePanels.forEach((p) => { p.hidden = p.id !== targetId; });
+      tabPanels.forEach((p) => { p.hidden = p.id !== targetId; });
     });
   });
 
@@ -121,7 +118,7 @@
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        showToast('Copied to clipboard');
+        showToast('Copied');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -129,13 +126,13 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch {}
+        try { document.execCommand('copy'); showToast('Copied'); } catch {}
         ta.remove();
       }
     });
   });
 
-  // Live latest release badge (cached per tab session)
+  // Live latest release tag
   const tagEl = $('releaseTag');
   if (tagEl) {
     const cacheKey = 'triboon_latest_tag_v1';
