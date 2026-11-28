@@ -8,7 +8,7 @@
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 2000);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
   }
 
   // Mobile nav
@@ -28,14 +28,14 @@
     });
   }
 
-  // Stage screenshot switcher
+  // Stage screenshot switcher with keyboard arrow support
   const heroShot = $('heroShot');
   const heroMediaBtn = $('heroMediaBtn');
   const heroCaption = $('heroScreenCaption');
   const stageTabs = [...document.querySelectorAll('.stageTab')];
   let currentShot = {
     src: '/assets/screenshots/home.webp',
-    caption: 'Home — Continue Watching and curated rows',
+    caption: 'Home — Continue Watching, favorite Live TV & curated rows',
     alt: 'Triboon Home screen in Quiet Graphite',
   };
 
@@ -50,14 +50,50 @@
       t.classList.toggle('active', active);
       t.setAttribute('aria-selected', String(active));
     });
+    if (heroMediaBtn) {
+      heroMediaBtn.classList.add('isSwitching');
+      heroMediaBtn.classList.toggle('isPhone', isPhone);
+    }
     if (heroShot) {
+      const clearFade = () => { if (heroMediaBtn) heroMediaBtn.classList.remove('isSwitching'); };
+      heroShot.onload = clearFade;
+      heroShot.onerror = clearFade;
       heroShot.src = src;
       heroShot.alt = alt;
+      if (heroShot.complete) clearFade();
     }
     if (heroCaption) heroCaption.textContent = caption;
-    if (heroMediaBtn) heroMediaBtn.classList.toggle('isPhone', isPhone);
   }
-  stageTabs.forEach((btn) => btn.addEventListener('click', () => selectShot(btn)));
+
+  stageTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectShot(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = stageTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + stageTabs.length) % stageTabs.length];
+      if (next) { next.focus(); selectShot(next); }
+    });
+  });
+
+  // Platform category filter
+  const filterBtns = [...document.querySelectorAll('.filterBtn[data-filter]')];
+  const platGrid = $('platformGrid');
+  const platCards = [...document.querySelectorAll('.platCard[data-cat]')];
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const want = btn.dataset.filter || 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (platGrid) platGrid.classList.toggle('isFiltered', want !== 'all');
+      platCards.forEach((card) => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        card.hidden = want !== 'all' && !cats.includes(want);
+      });
+    });
+  });
 
   // Lightbox
   const lightbox = $('lightbox');
@@ -118,7 +154,7 @@
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        showToast('Copied');
+        showToast('Copied to clipboard');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -126,19 +162,25 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('Copied'); } catch {}
+        try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch {}
         ta.remove();
       }
     });
   });
 
-  // Live latest release tag
-  const tagEl = $('releaseTag');
-  if (tagEl) {
-    const cacheKey = 'triboon_latest_tag_v1';
+  // Live latest release tag from GitHub Releases
+  const tagTextEl = $('releaseTagText');
+  const heroNoteEl = $('heroReleaseNote');
+  function applyReleaseTag(tag) {
+    if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
+    if (tagTextEl) tagTextEl.textContent = tag;
+    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · HD trailers, profile picker & multi-platform polish`;
+  }
+  if (tagTextEl) {
+    const cacheKey = 'triboon_latest_tag_v2';
     try {
       const cached = sessionStorage.getItem(cacheKey);
-      if (cached && /^v\d+\.\d+\.\d+/.test(cached)) tagEl.textContent = cached;
+      if (cached) applyReleaseTag(cached);
     } catch {}
     fetch('https://api.github.com/repos/d1same/triboon/releases/latest', {
       headers: { Accept: 'application/vnd.github+json' },
@@ -147,7 +189,7 @@
       .then((data) => {
         const tag = data && typeof data.tag_name === 'string' ? data.tag_name.trim() : '';
         if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
-        tagEl.textContent = tag;
+        applyReleaseTag(tag);
         try { sessionStorage.setItem(cacheKey, tag); } catch {}
       })
       .catch(() => {});
