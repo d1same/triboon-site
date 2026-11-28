@@ -70,7 +70,7 @@
           </a>
           <h1>Press Play.<br>Everything else stays quiet.</h1>
           <p class="heroLead">
-            One lightweight, zero-dependency container for your movies, shows, local libraries, Live TV, music, and audiobooks — crafted for the TV remote with native apps on every major screen.
+            One lightweight, zero-dependency personal media server for your own movies, shows, music, audiobooks, and Live TV — crafted for the TV remote with native apps on every major screen.
           </p>
           <div class="heroActions">
             <a class="btn btnPrimary btnLg" href="#platforms">
@@ -116,7 +116,7 @@
               <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/title.webp" data-caption="Title page — logo art, cast, HD trailers &amp; instant warm-up" data-alt="Triboon Title page">Title</button>
               <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/player.webp" data-caption="Player — clean controls, audio tracks, synced CC &amp; instant seek" data-alt="Triboon Video Player">Player</button>
               <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/live-tv.webp" data-caption="Live TV — full EPG timeline, channel surfing &amp; PiP guide" data-alt="Triboon Live TV guide">Live TV</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/settings.webp" data-caption="Settings — guided onboarding, scoring rules, profiles &amp; display" data-alt="Triboon Settings">Settings</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/settings.webp" data-caption="Settings — guided onboarding, playback rules, profiles &amp; display" data-alt="Triboon Settings">Settings</button>
               <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/phone-home.webp" data-caption="Mobile — responsive cover sizes &amp; touch controls on phones" data-alt="Triboon on mobile phone" data-phone="true">Mobile</button>
             </div>
             <span class="stageNote" id="heroScreenCaption">Home — Continue Watching, favorite Live TV &amp; curated rows</span>
@@ -139,10 +139,10 @@
             <span class="miniTag">Instant Startup &amp; Health</span>
             <h3>Starts fast and never loses your place.</h3>
             <p>
-              Opening a title warms up the best healthy source in the background so pressing Play starts right away. Built-in <strong>TRaSH press-play scoring</strong> filters out CAM, 3D split-screen, and bad encodes with editable Trusted/Avoid groups — preferring direct play first, then remux, then transcode, with automatic mid-stream failover at the exact second.
+              Opening a title warms up playback in the background so pressing Play starts right away. Smart quality profiles and per-user bitrate rules pick the best compatible stream for every screen — preferring direct play first, then hardware-friendly remux, then transcode, with automatic mid-stream recovery at the exact second.
             </p>
             <p>
-              Local libraries play straight from disk or NAS using stable file keys, so renaming a folder or adding episodes never breaks Continue Watching or Up Next.
+              Your own local movies and shows play straight from disk or NAS using stable file keys, so renaming a folder or adding episodes never breaks Continue Watching or Up Next.
             </p>
           </div>
           <figure class="splitMedia" data-zoom="/assets/screenshots/title.webp" data-caption="Title page — logo art, cast, HD trailers, and instant Play">
@@ -155,10 +155,10 @@
             <span class="miniTag">Live TV, EPG &amp; Surfing</span>
             <h3>A real living-room guide, not a channel dump.</h3>
             <p>
-              Add multiple M3U or Xtream playlists — each with its own XMLTV guide, categories, favorites, and connection cap. Flip channels directly (<code>Ch-</code> / <code>Ch+</code>) on Web, Android TV, Fire TV, Windows, Apple TV, and Roku, browse the guide in PiP, or watch multiple streams side-by-side in Multiview.
+              Connect your own TV tuners and M3U lineups — each with its own XMLTV program guide, categories, favorites, and tuner cap. Flip channels directly (<code>Ch-</code> / <code>Ch+</code>) on Web, Android TV, Fire TV, Windows, Apple TV, and Roku, browse the guide in PiP, or watch multiple channels side-by-side in Multiview.
             </p>
             <p>
-              When a new viewer reaches your provider’s connection limit, Triboon cleanly hands off the oldest stream instead of letting your provider drop channels unpredictably.
+              When a new viewer reaches your tuner or lineup connection limit, Triboon cleanly hands off the oldest stream instead of dropping active rooms unpredictably.
             </p>
           </div>
           <figure class="splitMedia" data-zoom="/assets/screenshots/live-tv.webp" data-caption="Live TV — categories, channels, and now-line timeline">
@@ -202,9 +202,9 @@
 
           <article class="bentoCard">
             <span class="bentoKicker">Guided Setup</span>
-            <h3>Live tests before you save.</h3>
+            <h3>Live checks before you save.</h3>
             <p>
-              First-run Host Onboarding tests TMDB, Usenet providers, and indexers live before saving. Family members never see a single API key or password.
+              First-run Host Onboarding walks you through local libraries, metadata, subtitles, and external integrations with live connection checks before saving. Family members never see a single API key or password.
             </p>
           </article>
         </div>
@@ -277,7 +277,7 @@
             <h3>Amazon Fire TV</h3>
             <p class="platSub">Fire TV Stick 4K · Fire TV Cube · Amazon Appstore build</p>
             <p class="platDesc">
-              Sideload the universal APK today via Downloader or ADB, with a dedicated GMS-free Amazon Appstore build pipeline already automated in GitHub Actions.
+              Built for Fire TV Stick 4K and Fire TV Cube with full remote navigation, using the universal Android APK alongside a dedicated GMS-free Amazon Appstore build pipeline.
             </p>
             <div class="platLinks">
               <a class="btn btnSecondary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/triboon.apk">Download APK</a>
@@ -483,7 +483,7 @@
               </div>
               <div>
                 <dt>Bring your own</dt>
-                <dd>Connect your own personal media, TMDB, Usenet, subtitles, and Live TV</dd>
+                <dd>Connect your own personal media libraries, metadata, subtitles, and Live TV guides</dd>
               </div>
               <div>
                 <dt>Works everywhere</dt>
@@ -510,7 +510,7 @@
         <div class="faqItems">
           <details class="faq" open>
             <summary>Does Triboon provide movies, shows, or Live TV channels?</summary>
-            <p>No. Triboon is self-hosted media server software for your own legally obtained media and bring-your-own accounts (local libraries, TMDB, Usenet, subtitles, Trakt, and M3U/Xtream playlists). Triboon never hosts, bundles, or sells content.</p>
+            <p>No. Triboon is strictly personal media server software for your own legally obtained media and bring-your-own integrations (local folders, NAS shares, metadata, subtitles, Trakt sync, and personal Live TV guides). Triboon never hosts, bundles, or sells content.</p>
           </details>
           <details class="faq">
             <summary>Do family members ever see my API keys or passwords?</summary>
