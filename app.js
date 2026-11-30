@@ -111,13 +111,6 @@
     el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.caption));
   });
 
-  // ElfHosted modal
-  const elfModal = $('elfModal');
-  const elfNotifyBtn = $('elfNotifyBtn');
-  if (elfNotifyBtn && elfModal) {
-    elfNotifyBtn.addEventListener('click', () => { elfModal.hidden = false; });
-  }
-
   // Close modals
   document.querySelectorAll('[data-close]').forEach((el) => {
     el.addEventListener('click', () => {
@@ -128,7 +121,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (lightbox && !lightbox.hidden) lightbox.hidden = true;
-    if (elfModal && !elfModal.hidden) elfModal.hidden = true;
   });
 
   // Tabbed panels (scoped per .pane so Self-Host and Cloud tabs operate independently)
