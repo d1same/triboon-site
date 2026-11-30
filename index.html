@@ -399,7 +399,7 @@
         <div class="sectionIntro">
           <span class="label">03 / Server &amp; Hosting</span>
           <h2>Up and running in 60 seconds.</h2>
-          <p class="sectionLead">Run Triboon free on Docker, Unraid, or Windows Server — or wait for 1-click managed cloud hosting on ElfHosted.</p>
+          <p class="sectionLead">Run Triboon free on Docker, Compose YAML, Unraid, or Windows Server — or launch 1-click cloud hosting on Appbox.co or ElfHosted.</p>
         </div>
 
         <div class="hostSplit">
@@ -407,7 +407,7 @@
           <div class="pane">
             <div class="paneHead">
               <h3>Self-Host Free</h3>
-              <span class="monoMeta">Docker · Compose · Unraid · Windows</span>
+              <span class="monoMeta">Docker · YAML · Unraid · Windows</span>
             </div>
             <p class="paneLead">
               Single container with Node 24, <code>ffmpeg</code>, <code>yt-dlp</code>, and <code>alass</code> bundled. Multi-arch <code>linux/amd64</code> &amp; <code>linux/arm64</code>.
@@ -415,7 +415,7 @@
 
             <div class="tabBar" role="tablist" aria-label="Install method">
               <button class="tabBtn active" type="button" role="tab" aria-selected="true" data-panel="panel-docker">Docker</button>
-              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">Compose</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">Compose / YAML</button>
               <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-unraid">Unraid</button>
               <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-win">Windows Server</button>
             </div>
@@ -441,11 +441,21 @@
     ports:
       - "7777:7777"
     volumes:
-      - ./data:/data
-      # - /path/to/media:/media:ro</code></pre>
+      - triboon-data:/data
+      # - /path/to/media:/media:ro
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      UMASK: "022"
+volumes:
+  triboon-data:</code></pre>
                 <button class="copyBtn" type="button" data-copy="cmd-compose">Copy</button>
               </div>
-              <p class="paneFoot">Run <code>docker compose up -d</code> and open <code>http://localhost:7777</code>.</p>
+              <div class="paneActions">
+                <a class="btn btnPrimary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download docker-compose.yml</a>
+                <a class="textLink" href="/docker-compose.yml" target="_blank" rel="noopener">View raw YAML →</a>
+              </div>
+              <p class="paneFoot">Or run <code>curl -fsSLO https://triboon-site.vercel.app/docker-compose.yml &amp;&amp; docker compose up -d</code> and open <code>http://localhost:7777</code>.</p>
             </div>
 
             <div class="tabPanel" id="panel-unraid" hidden>
@@ -467,32 +477,62 @@
             </div>
           </div>
 
-          <!-- ELFHOSTED -->
-          <div class="pane paneCloud" id="elfhosted">
+          <!-- 1-CLICK CLOUD (APPBOX.CO & ELFHOSTED) -->
+          <div class="pane paneCloud" id="cloud">
             <div class="paneHead">
-              <h3>1-Click Cloud on ElfHosted</h3>
-              <span class="statusPill">Coming soon</span>
+              <h3>1-Click Cloud Hosting</h3>
+              <span class="statusPill statusLive">Appbox.co · ElfHosted</span>
             </div>
             <p class="paneLead">
-              Prefer not to run a home server? Launch a private, managed Triboon container on ElfHosted with automatic HTTPS, updates, and high-speed cloud bandwidth.
+              Prefer not to run a home server? Deploy a private Triboon container with automatic HTTPS, persistent <code>/data</code>, and managed updates.
             </p>
-            <dl class="factList">
-              <div>
-                <dt>Isolation</dt>
-                <dd>Dedicated private Triboon instance with encrypted <code>/data</code> storage</dd>
+
+            <div class="tabBar" role="tablist" aria-label="Cloud hosting provider">
+              <button class="tabBtn active" type="button" role="tab" aria-selected="true" data-panel="panel-appbox">Appbox.co</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-elfhosted">ElfHosted</button>
+            </div>
+
+            <div class="tabPanel" id="panel-appbox">
+              <dl class="factList">
+                <div>
+                  <dt>1-Click Appbox Package</dt>
+                  <dd>Official <code>appbox.yml</code> manifest, UID-1000 container, automated admin provisioning, and built-in password recovery (<code>/moduser.sh</code>)</dd>
+                </div>
+                <div>
+                  <dt>Automatic HTTPS</dt>
+                  <dd>Dedicated <code>triboon.&lt;your-domain&gt;</code> URL with SSL termination, reverse-proxy headers, and persistent encrypted <code>/data</code></dd>
+                </div>
+                <div>
+                  <dt>Works everywhere</dt>
+                  <dd>Connect Android TV, Fire TV, Windows, Apple, Roku, webOS, Tizen, and Web straight to your Appbox URL</dd>
+                </div>
+              </dl>
+              <div class="paneActions">
+                <a class="btn btnPrimary btnSm" href="https://www.appbox.co" target="_blank" rel="noopener">Launch on Appbox.co</a>
+                <a class="btn btnSecondary btnSm" href="https://raw.githubusercontent.com/d1same/triboon/main/appbox/appbox.yml" target="_blank" rel="noopener">appbox.yml</a>
+                <a class="textLink" href="https://github.com/d1same/triboon/tree/main/appbox" target="_blank" rel="noopener">Appbox package →</a>
               </div>
-              <div>
-                <dt>Bring your own</dt>
-                <dd>Connect your own personal media libraries, metadata, subtitles, and Live TV guides</dd>
+            </div>
+
+            <div class="tabPanel" id="panel-elfhosted" hidden>
+              <dl class="factList">
+                <div>
+                  <dt>Isolation</dt>
+                  <dd>Dedicated private Triboon instance on Kubernetes (non-root <code>568:568</code>, read-only rootfs, encrypted <code>/data</code>)</dd>
+                </div>
+                <div>
+                  <dt>Bring your own</dt>
+                  <dd>Connect your own personal media libraries, metadata, subtitles, and Live TV guides</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Packaging finalized — coming soon to the ElfHosted catalog</dd>
+                </div>
+              </dl>
+              <div class="paneActions">
+                <button class="btn btnPrimary btnSm" id="elfNotifyBtn" type="button">Notify me at launch</button>
+                <a class="textLink" href="https://elfhosted.com" target="_blank" rel="noopener">About ElfHosted →</a>
               </div>
-              <div>
-                <dt>Works everywhere</dt>
-                <dd>Connect Android TV, Fire TV, Windows, Apple, Roku, webOS, Tizen, and Web</dd>
-              </div>
-            </dl>
-            <div class="paneActions">
-              <button class="btn btnPrimary btnSm" id="elfNotifyBtn" type="button">Notify me at launch</button>
-              <a class="textLink" href="https://elfhosted.com" target="_blank" rel="noopener">About ElfHosted →</a>
             </div>
           </div>
         </div>
@@ -525,8 +565,8 @@
             <p>Yes. Toggle Jellyfin compatibility on in Settings and point Infuse, Swiftfin, Jellyfin Android TV, or Kodi straight at your Triboon server URL.</p>
           </details>
           <details class="faq">
-            <summary>When is 1-click ElfHosted hosting launching?</summary>
-            <p>We’re finalizing the ElfHosted package now. Watch GitHub Releases (or click <em>Notify me at launch</em> above) to hear the moment 1-click cloud hosting opens.</p>
+            <summary>Can I run Triboon with 1-click cloud hosting on Appbox.co or ElfHosted?</summary>
+            <p>Yes. Triboon includes an official <a class="inlineLink" href="https://github.com/d1same/triboon/tree/main/appbox" target="_blank" rel="noopener">Appbox.co 1-click package</a> (<code>appbox.yml</code>, UID-1000 container, automatic HTTPS, and password recovery), and our Kubernetes-hardened ElfHosted package is also finalizing. Watch GitHub Releases or click <em>Notify me at launch</em> under the ElfHosted tab above.</p>
           </details>
         </div>
       </div>

@@ -767,6 +767,9 @@ code {
   gap: 12px 16px;
   margin-top: auto;
 }
+.paneActions + .paneFoot {
+  margin-top: 12px;
+}
 
 /* FAQ */
 .faqGrid {

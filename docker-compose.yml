@@ -1,0 +1,43 @@
+# Triboon — Personal Media Server (Docker Compose)
+# Docs: https://github.com/d1same/triboon/blob/main/docs-setup.md
+#
+# Quick start:
+#   curl -fsSLO https://triboon.tv/docker-compose.yml
+#   docker compose up -d
+# Then open http://localhost:7777 to create your owner account.
+
+services:
+  triboon:
+    image: ghcr.io/d1same/triboon:latest
+    container_name: triboon
+    restart: unless-stopped
+    ports:
+      - "7777:7777"
+    volumes:
+      # Persistent state: users, encrypted settings, watch history, caches.
+      # For a local folder bind mount instead, use: ./data:/data
+      - triboon-data:/data
+      # Optional: mount your own read-only media folders for Local Libraries.
+      # - /path/to/movies:/media/movies:ro
+      # - /path/to/tv:/media/tv:ro
+    environment:
+      # File ownership inside /data (change to match your host UID:GID, e.g. 1000:1000).
+      PUID: "1000"
+      PGID: "1000"
+      UMASK: "022"
+      TRIBOON_DATA: /data
+      # Pin the encryption/signing secret across redeploys (`openssl rand -hex 32`).
+      # If omitted, Triboon generates and persists one in /data/secret.json automatically.
+      # TRIBOON_SECRET: "<64-hex-chars>"
+      #
+      # Enable only when running behind a trusted HTTPS reverse proxy (Traefik, Caddy, Nginx):
+      # TRIBOON_TRUST_PROXY: "1"
+      #
+      # Optional first-run token required to create the initial owner account on public hosts:
+      # TRIBOON_SETUP_TOKEN: "change-me"
+    # Optional GPU hardware transcoding on Linux (Intel Quick Sync / AMD VA-API):
+    # devices:
+    #   - /dev/dri:/dev/dri
+
+volumes:
+  triboon-data:

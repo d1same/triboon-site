@@ -131,18 +131,21 @@
     if (elfModal && !elfModal.hidden) elfModal.hidden = true;
   });
 
-  // Self-host install tabs
-  const tabBtns = [...document.querySelectorAll('.tabBtn')];
-  const tabPanels = [...document.querySelectorAll('.tabPanel')];
-  tabBtns.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.dataset.panel;
-      tabBtns.forEach((t) => {
-        const on = t === tab;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-selected', String(on));
+  // Tabbed panels (scoped per .pane so Self-Host and Cloud tabs operate independently)
+  document.querySelectorAll('.pane').forEach((pane) => {
+    const tabBtns = [...pane.querySelectorAll('.tabBtn')];
+    const tabPanels = [...pane.querySelectorAll('.tabPanel')];
+    if (!tabBtns.length) return;
+    tabBtns.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.panel;
+        tabBtns.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        tabPanels.forEach((p) => { p.hidden = p.id !== targetId; });
       });
-      tabPanels.forEach((p) => { p.hidden = p.id !== targetId; });
     });
   });
 
@@ -174,7 +177,7 @@
   function applyReleaseTag(tag) {
     if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
     if (tagTextEl) tagTextEl.textContent = tag;
-    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · HD trailers, profile picker & multi-platform polish`;
+    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Intro Skip, per-series track memory, sleep timers & mobile polish`;
   }
   if (tagTextEl) {
     const cacheKey = 'triboon_latest_tag_v2';
