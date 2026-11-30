@@ -35,6 +35,12 @@ services:
       #
       # Optional first-run token required to create the initial owner account on public hosts:
       # TRIBOON_SETUP_TOKEN: "change-me"
+      #
+      # Optional CPU / transcode guardrails (handy on shared VPS or servers without a GPU):
+      # TRIBOON_DISABLE_VIDEO_TRANSCODE: "1"  # Direct Play & audio remux only
+      # TRIBOON_MAX_TRANSCODES: "1"           # Limit simultaneous software video transcodes
+      # TRIBOON_FFMPEG_THREADS: "2"           # Cap libx264 worker threads per transcode
+      # TRIBOON_HLS_MAX_SEGMENTS: "20"        # Bound temp HLS segments in /tmp
     # Optional GPU hardware transcoding on Linux (Intel Quick Sync / AMD VA-API):
     # devices:
     #   - /dev/dri:/dev/dri

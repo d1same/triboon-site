@@ -40,7 +40,7 @@
       <div class="topRight">
         <a class="verBadge" href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener" id="releaseTag" aria-label="Latest release">
           <span class="verDot" aria-hidden="true"></span>
-          <span id="releaseTagText">v3.6.5</span>
+          <span id="releaseTagText">v3.6.9</span>
         </a>
         <a class="btn btnPrimary btnSm" href="#platforms">Download</a>
         <button class="burger" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
@@ -65,7 +65,7 @@
         <div class="heroHead">
           <a class="heroPill" href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener">
             <span class="pillTag">NEW</span>
-            <span id="heroReleaseNote">Triboon v3.6.5 · Intro Skip, per-series track memory, sleep timers &amp; mobile polish</span>
+            <span id="heroReleaseNote">Triboon v3.6.9 · Faster Home &amp; Continue Watching, parental ratings, transcode controls &amp; mobile polish</span>
             <span aria-hidden="true">→</span>
           </a>
           <h1>Press Play.<br>Everything else stays quiet.</h1>
@@ -139,7 +139,7 @@
             <span class="miniTag">Instant Startup &amp; Health</span>
             <h3>Starts fast and never loses your place.</h3>
             <p>
-              Opening a title warms up playback in the background so pressing Play starts right away. Smart quality profiles and per-user bitrate rules pick the best compatible stream for every screen — preferring direct play first, then hardware-friendly remux, then transcode, with automatic mid-stream recovery at the exact second.
+              Opening a title warms up playback in the background so pressing Play starts right away. Smart quality profiles, server-wide and per-user transcode controls, and bitrate rules pick the best compatible stream for every screen — preferring direct play first, then hardware-friendly remux, then transcode, with automatic mid-stream recovery at the exact second.
             </p>
             <p>
               Your own local movies and shows play straight from disk or NAS using stable file keys, so renaming a folder or adding episodes never breaks Continue Watching or Up Next.
@@ -172,7 +172,7 @@
             <span class="bentoKicker">Profiles &amp; Kids</span>
             <h3>Who’s watching? Built for whole households.</h3>
             <p>
-              Prompt a startup profile picker whenever multiple profiles exist (with a per-device skip toggle). Separate watch history, PIN locks, quality caps, daily-fresh Kids shelves, and strictly deduplicated Discover rows keep everyone’s screen clean.
+              Prompt a startup profile picker whenever multiple profiles exist (with a per-device skip toggle). Separate watch history, PIN locks, server-enforced G / PG / PG-13 / R parental rating caps, per-profile admin roles &amp; Live TV access, quality caps, and daily-fresh Kids shelves keep everyone’s screen clean.
             </p>
           </article>
 
@@ -196,7 +196,7 @@
             <span class="bentoKicker">Music &amp; Audiobooks</span>
             <h3>More than movies and TV.</h3>
             <p>
-              Google Sign-In for YouTube Music, Free Classics audiobooks, chapter &amp; speed resume, sleep timers, lock-screen media controls, and a cross-page mini-player with 1-tap Stop that auto-pauses when video starts.
+              Personal music &amp; Free Classics audiobooks, chapter &amp; speed resume, sleep timers, lock-screen media controls, and a cross-page mini-player with 1-tap Stop that auto-pauses when video starts.
             </p>
           </article>
 
@@ -204,7 +204,7 @@
             <span class="bentoKicker">Guided Setup</span>
             <h3>Live checks before you save.</h3>
             <p>
-              First-run Host Onboarding walks you through local libraries, metadata, subtitles, and external integrations with live connection checks before saving. Family members never see a single API key or password.
+              First-run Host Onboarding walks you through local libraries, metadata, subtitles, and TV tuners with live checks before saving. Family members never see a single API key or admin password.
             </p>
           </article>
         </div>
@@ -410,7 +410,7 @@
               <span class="monoMeta">Docker · YAML · Unraid · Windows</span>
             </div>
             <p class="paneLead">
-              Single container with Node 24, <code>ffmpeg</code>, <code>yt-dlp</code>, and <code>alass</code> bundled. Multi-arch <code>linux/amd64</code> &amp; <code>linux/arm64</code>.
+              Single container with Node 24, <code>ffmpeg</code>, and automatic caption sync bundled. Multi-arch <code>linux/amd64</code> &amp; <code>linux/arm64</code>.
             </p>
 
             <div class="tabBar" role="tablist" aria-label="Install method">
@@ -477,7 +477,7 @@ volumes:
 
             <div class="tabPanel" id="panel-win" hidden>
               <p class="winNote">
-                One-click Windows installer bundling Node 24, ffmpeg, yt-dlp, and alass. Runs automatically as a background Windows service on port <code>7777</code>.
+                One-click Windows installer bundling Node 24, ffmpeg, and automatic caption sync. Runs automatically as a background Windows service on port <code>7777</code>.
               </p>
               <div class="paneActions">
                 <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Download Windows-Server.exe</a>
@@ -530,11 +530,11 @@ volumes:
         <div class="faqItems">
           <details class="faq" open>
             <summary>Does Triboon provide movies, shows, or Live TV channels?</summary>
-            <p>No. Triboon is strictly personal media server software for your own legally obtained media and bring-your-own integrations (local folders, NAS shares, metadata, subtitles, Trakt sync, and personal Live TV guides). Triboon never hosts, bundles, or sells content.</p>
+            <p>No. Triboon is strictly personal media server software for your own legally obtained media, local folders, NAS shares, metadata, subtitles, Trakt sync, and personal TV tuners. Triboon never hosts, bundles, or sells content.</p>
           </details>
           <details class="faq">
             <summary>Do family members ever see my API keys or passwords?</summary>
-            <p>Never. Provider credentials are admin-only and stored encrypted inside your server’s <code>/data</code> volume. Other users sign in with their own profile, optional PIN, or TV Quick Connect code.</p>
+            <p>Never. Admin integration keys and server settings are stored encrypted inside your server’s <code>/data</code> volume. Other users sign in with their own profile, optional PIN, or TV Quick Connect code.</p>
           </details>
           <details class="faq">
             <summary>How do updates work on Android, Windows, and Docker?</summary>
@@ -558,7 +558,7 @@ volumes:
       <div class="footerCols">
         <div class="footerBrand">
           <img src="/assets/logo/triboon.svg" alt="Triboon" width="110" height="25">
-          <p>Open-source self-hosted media server software (MIT). Built for your own legally obtained libraries and bring-your-own integrations.</p>
+          <p>Open-source self-hosted media server software (MIT). Built for your own legally obtained local libraries, NAS shares, and personal TV tuners.</p>
         </div>
         <div class="footerCol">
           <h4>Downloads</h4>

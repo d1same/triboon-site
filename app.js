@@ -169,7 +169,7 @@
   function applyReleaseTag(tag) {
     if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
     if (tagTextEl) tagTextEl.textContent = tag;
-    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Intro Skip, per-series track memory, sleep timers & mobile polish`;
+    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Faster Home & Continue Watching, parental ratings, transcode controls & mobile polish`;
   }
   if (tagTextEl) {
     const cacheKey = 'triboon_latest_tag_v2';
