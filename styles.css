@@ -57,6 +57,8 @@ body {
   height: 540px;
   pointer-events: none;
   z-index: 0;
+  transform: translateZ(0);
+  contain: strict;
   background:
     radial-gradient(60% 90% at 50% -10%, rgba(255, 255, 255, 0.065), transparent 70%),
     radial-gradient(38% 55% at 80% 10%, rgba(180, 195, 225, 0.04), transparent 72%);
@@ -93,9 +95,11 @@ code {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(8, 9, 12, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 9, 12, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateZ(0);
+  contain: layout style;
   border-bottom: 1px solid var(--line);
 }
 .topbarInner {
@@ -393,7 +397,7 @@ code {
 }
 
 /* BLOCKS */
-.block { padding: 92px 0; }
+.block { padding: 92px 0; contain: layout style; }
 .blockBorder { border-top: 1px solid var(--line); }
 
 .label {
@@ -763,7 +767,6 @@ code {
   font-size: 14.5px;
   min-width: 0;
   overflow-wrap: break-word;
-}
   color: #D5D8E2;
 }
 .paneActions {
@@ -960,6 +963,9 @@ code {
 .toast[hidden] { display: none; }
 
 /* RESPONSIVE */
+@media (min-width: 1600px) {
+  :root { --maxW: 1320px; }
+}
 @media (max-width: 1024px) {
   .platformGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .platCard, .platFeatured { grid-column: auto; }
