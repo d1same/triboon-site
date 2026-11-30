@@ -414,13 +414,22 @@
             </p>
 
             <div class="tabBar" role="tablist" aria-label="Install method">
-              <button class="tabBtn active" type="button" role="tab" aria-selected="true" data-panel="panel-docker">Docker</button>
-              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">Compose / YAML</button>
+              <button class="tabBtn active" type="button" role="tab" aria-selected="true" data-panel="panel-quick">1-Line Script</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-docker">Docker</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">YAML</button>
               <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-unraid">Unraid</button>
-              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-win">Windows Server</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-win">Windows</button>
             </div>
 
-            <div class="tabPanel" id="panel-docker">
+            <div class="tabPanel" id="panel-quick">
+              <div class="codeWrap">
+                <pre><code id="cmd-install-sh">curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code></pre>
+                <button class="copyBtn" type="button" data-copy="cmd-install-sh">Copy</button>
+              </div>
+              <p class="paneFoot">Works on Ubuntu, Debian, macOS, Raspberry Pi, or any Docker VPS. <a class="inlineLink" href="/install.sh" target="_blank" rel="noopener">Inspect install.sh →</a></p>
+            </div>
+
+            <div class="tabPanel" id="panel-docker" hidden>
               <div class="codeWrap">
                 <pre><code id="cmd-docker">docker run -d --name triboon --restart unless-stopped \
   -p 7777:7777 \
@@ -455,7 +464,7 @@ volumes:
                 <a class="btn btnPrimary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download docker-compose.yml</a>
                 <a class="textLink" href="/docker-compose.yml" target="_blank" rel="noopener">View raw YAML →</a>
               </div>
-              <p class="paneFoot">Or run <code>curl -fsSLO https://triboon-site.vercel.app/docker-compose.yml &amp;&amp; docker compose up -d</code> and open <code>http://localhost:7777</code>.</p>
+              <p class="paneFoot">Save the file, run <code>docker compose up -d</code>, and open <code>http://localhost:7777</code>.</p>
             </div>
 
             <div class="tabPanel" id="panel-unraid" hidden>
@@ -477,38 +486,33 @@ volumes:
             </div>
           </div>
 
-          <!-- FASTEST 1-CLICK / 1-COMMAND INSTALL -->
+          <!-- DIRECT INSTALLERS & READY FILES -->
           <div class="pane paneCloud" id="quickinstall">
             <div class="paneHead">
-              <h3>Fastest Way to Start</h3>
-              <span class="statusPill statusLive">1-Click · Free</span>
+              <h3>Ready-to-Run Downloads</h3>
+              <span class="statusPill statusLive">Free · Open Source</span>
             </div>
             <p class="paneLead">
-              Pick your OS and start streaming in under a minute — Node 24, <code>ffmpeg</code>, <code>yt-dlp</code>, and <code>alass</code> are all bundled.
+              Zero external databases, zero subscriptions. Grab the Windows installer or Compose YAML and connect all your screens in minutes.
             </p>
             <dl class="factList">
               <div>
-                <dt>Windows (1-Click .exe)</dt>
-                <dd>Run the installer once — installs Triboon as an auto-starting Windows service on port <code>7777</code></dd>
+                <dt>Windows Server</dt>
+                <dd>One-click <code>.exe</code> runs Triboon as an auto-starting background service on port <code>7777</code></dd>
               </div>
               <div>
-                <dt>Linux · macOS · VPS (1-Line Script)</dt>
-                <dd>
-                  <div class="codeWrap factCode">
-                    <pre><code id="cmd-install-sh">curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code></pre>
-                    <button class="copyBtn" type="button" data-copy="cmd-install-sh">Copy</button>
-                  </div>
-                </dd>
+                <dt>Docker Compose &amp; Portainer</dt>
+                <dd>Download our ready-to-run <code>docker-compose.yml</code> with persistent <code>/data</code> storage</dd>
               </div>
               <div>
-                <dt>Portainer · Dockge · Docker Compose</dt>
-                <dd>Download our ready-to-run <code>docker-compose.yml</code> and start with <code>docker compose up -d</code></dd>
+                <dt>Private &amp; Encrypted</dt>
+                <dd>Your API keys and passwords stay encrypted at rest on your own server — never shared with clients</dd>
               </div>
             </dl>
             <div class="paneActions">
               <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Windows 1-Click .exe</a>
               <a class="btn btnSecondary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download YAML</a>
-              <a class="textLink" href="/install.sh" target="_blank" rel="noopener">View install.sh →</a>
+              <a class="textLink" href="https://github.com/d1same/triboon/blob/main/docs-setup.md" target="_blank" rel="noopener">Setup guide →</a>
             </div>
           </div>
         </div>
