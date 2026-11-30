@@ -4,8 +4,9 @@ Official marketing, download, and hosting site for **[Triboon](https://github.co
 
 ## Structure
 
-- `index.html` — Landing page, interactive Quiet Graphite screenshot switcher, Self-Host install tabs (Docker, Compose / YAML, Unraid, Windows Server), Appbox.co 1-Click Cloud section, Native App downloads, and FAQ.
+- `index.html` — Landing page, interactive Quiet Graphite screenshot switcher, Self-Host install tabs (Docker, Compose / YAML, Unraid, Windows Server), 1-Click / 1-Command Quick Install card, Native App downloads, and FAQ.
 - `docker-compose.yml` — Downloadable Docker Compose YAML served directly at `/docker-compose.yml`.
+- `install.sh` — 1-command Docker Compose installer script served at `/install.sh`.
 - `styles.css` — Self-contained Quiet Graphite stylesheet (responsive mobile + tablet + desktop).
 - `app.js` — Lightweight vanilla JS for screenshot switcher, lightbox, install tabs, clipboard copy, and live GitHub latest release badge.
 - `vercel.json` — Security headers + long-lived caching for `/assets/*`.

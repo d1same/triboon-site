@@ -399,7 +399,7 @@
         <div class="sectionIntro">
           <span class="label">03 / Server &amp; Hosting</span>
           <h2>Up and running in 60 seconds.</h2>
-          <p class="sectionLead">Run Triboon free on Docker, Compose YAML, Unraid, or Windows Server — or launch 1-click cloud hosting on Appbox.co.</p>
+          <p class="sectionLead">Run Triboon free on Windows, Linux, macOS, Docker, Compose YAML, or Unraid — one command or one click, zero external databases.</p>
         </div>
 
         <div class="hostSplit">
@@ -477,33 +477,38 @@ volumes:
             </div>
           </div>
 
-          <!-- 1-CLICK CLOUD ON APPBOX.CO -->
-          <div class="pane paneCloud" id="appbox">
+          <!-- FASTEST 1-CLICK / 1-COMMAND INSTALL -->
+          <div class="pane paneCloud" id="quickinstall">
             <div class="paneHead">
-              <h3>1-Click Cloud on Appbox.co</h3>
-              <span class="statusPill statusLive">Appbox.co</span>
+              <h3>Fastest Way to Start</h3>
+              <span class="statusPill statusLive">1-Click · Free</span>
             </div>
             <p class="paneLead">
-              Prefer not to run a home server? Deploy a private Triboon container on Appbox.co with automatic HTTPS, persistent <code>/data</code>, and managed updates.
+              Pick your OS and start streaming in under a minute — Node 24, <code>ffmpeg</code>, <code>yt-dlp</code>, and <code>alass</code> are all bundled.
             </p>
             <dl class="factList">
               <div>
-                <dt>1-Click Appbox Package</dt>
-                <dd>Official <code>appbox.yml</code> manifest, UID-1000 container, automated admin provisioning, and built-in password recovery (<code>/moduser.sh</code>)</dd>
+                <dt>Windows (1-Click .exe)</dt>
+                <dd>Run the installer once — installs Triboon as an auto-starting Windows service on port <code>7777</code></dd>
               </div>
               <div>
-                <dt>Automatic HTTPS</dt>
-                <dd>Dedicated <code>triboon.&lt;your-domain&gt;</code> URL with SSL termination, reverse-proxy headers, and persistent encrypted <code>/data</code></dd>
+                <dt>Linux · macOS · VPS (1-Line Script)</dt>
+                <dd>
+                  <div class="codeWrap factCode">
+                    <pre><code id="cmd-install-sh">curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code></pre>
+                    <button class="copyBtn" type="button" data-copy="cmd-install-sh">Copy</button>
+                  </div>
+                </dd>
               </div>
               <div>
-                <dt>Works everywhere</dt>
-                <dd>Connect Android TV, Fire TV, Windows, Apple, Roku, webOS, Tizen, and Web straight to your Appbox URL</dd>
+                <dt>Portainer · Dockge · Docker Compose</dt>
+                <dd>Download our ready-to-run <code>docker-compose.yml</code> and start with <code>docker compose up -d</code></dd>
               </div>
             </dl>
             <div class="paneActions">
-              <a class="btn btnPrimary btnSm" href="https://www.appbox.co" target="_blank" rel="noopener">Launch on Appbox.co</a>
-              <a class="btn btnSecondary btnSm" href="https://raw.githubusercontent.com/d1same/triboon/main/appbox/appbox.yml" target="_blank" rel="noopener">appbox.yml</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/tree/main/appbox" target="_blank" rel="noopener">Appbox package →</a>
+              <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Windows 1-Click .exe</a>
+              <a class="btn btnSecondary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download YAML</a>
+              <a class="textLink" href="/install.sh" target="_blank" rel="noopener">View install.sh →</a>
             </div>
           </div>
         </div>
@@ -536,8 +541,8 @@ volumes:
             <p>Yes. Toggle Jellyfin compatibility on in Settings and point Infuse, Swiftfin, Jellyfin Android TV, or Kodi straight at your Triboon server URL.</p>
           </details>
           <details class="faq">
-            <summary>Can I run Triboon with 1-click cloud hosting on Appbox.co?</summary>
-            <p>Yes. Triboon includes an official <a class="inlineLink" href="https://github.com/d1same/triboon/tree/main/appbox" target="_blank" rel="noopener">Appbox.co 1-click package</a> (<code>appbox.yml</code>, UID-1000 container, automatic HTTPS, automated admin setup, and password recovery via <code>/moduser.sh</code>) — or you can self-host free on Docker, Compose YAML, Unraid, or Windows Server.</p>
+            <summary>What is the fastest way to install Triboon?</summary>
+            <p>On Windows, download and run the 1-click <a class="inlineLink" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Triboon-Windows-Server.exe</a> installer. On Linux, macOS, or a VPS with Docker, run <code>curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code> or download our ready-to-run <a class="inlineLink" href="/docker-compose.yml" download="docker-compose.yml">docker-compose.yml</a>.</p>
           </details>
         </div>
       </div>

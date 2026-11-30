@@ -770,6 +770,10 @@ code {
 .paneActions + .paneFoot {
   margin-top: 12px;
 }
+.codeWrap.factCode {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
 
 /* FAQ */
 .faqGrid {
