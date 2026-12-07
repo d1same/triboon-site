@@ -169,10 +169,10 @@
   function applyReleaseTag(tag) {
     if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
     if (tagTextEl) tagTextEl.textContent = tag;
-    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Now on Microsoft Store, smoother TV & browser scrolling, faster Home & Continue Watching`;
+    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Live on Amazon Appstore, Roku & Microsoft Store · Roku live search & faster 4K`;
   }
   if (tagTextEl) {
-    const cacheKey = 'triboon_latest_tag_v2';
+    const cacheKey = 'triboon_latest_tag_v3';
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) applyReleaseTag(cached);

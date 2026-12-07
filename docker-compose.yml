@@ -2,7 +2,7 @@
 # Docs: https://github.com/d1same/triboon/blob/main/docs-setup.md
 #
 # Quick start:
-#   curl -fsSLO https://triboon.tv/docker-compose.yml
+#   curl -fsSLO https://triboon-site.vercel.app/docker-compose.yml
 #   docker compose up -d
 # Then open http://localhost:7777 to create your owner account.
 
