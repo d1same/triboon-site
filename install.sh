@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
 # Triboon 1-Command Installer (Linux / macOS / VPS / Raspberry Pi)
-# Usage: curl -fsSL https://triboon-site.vercel.app/install.sh | sh
+# Usage: curl -fsSL https://triboon.tv/install.sh | sh
 set -eu
 
 INSTALL_DIR="${TRIBOON_DIR:-$HOME/triboon}"
-COMPOSE_URL="${TRIBOON_COMPOSE_URL:-https://triboon-site.vercel.app/docker-compose.yml}"
+COMPOSE_URL="${TRIBOON_COMPOSE_URL:-https://triboon.tv/docker-compose.yml}"
 
 echo "=== Triboon Installer ==="
 

@@ -162,31 +162,4 @@
       }
     });
   });
-
-  // Live latest release tag from GitHub Releases
-  const tagTextEl = $('releaseTagText');
-  const heroNoteEl = $('heroReleaseNote');
-  function applyReleaseTag(tag) {
-    if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
-    if (tagTextEl) tagTextEl.textContent = tag;
-    if (heroNoteEl) heroNoteEl.textContent = `Triboon ${tag} · Live on Amazon Appstore, Roku & Microsoft Store · Roku live search & faster 4K`;
-  }
-  if (tagTextEl) {
-    const cacheKey = 'triboon_latest_tag_v3';
-    try {
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) applyReleaseTag(cached);
-    } catch {}
-    fetch('https://api.github.com/repos/d1same/triboon/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        const tag = data && typeof data.tag_name === 'string' ? data.tag_name.trim() : '';
-        if (!/^v\d+\.\d+\.\d+/.test(tag)) return;
-        applyReleaseTag(tag);
-        try { sessionStorage.setItem(cacheKey, tag); } catch {}
-      })
-      .catch(() => {});
-  }
 })();

@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Triboon — Fast Self-Hosted Media Server &amp; Native Apps</title>
-  <meta name="description" content="Press Play. Triboon is a fast, self-hosted media server for your movies, shows, personal libraries, Live TV, music, and audiobooks — with native apps for Android TV, Fire TV, Windows, Apple, Roku, LG webOS, Samsung Tizen, Web, and Jellyfin clients.">
+  <title>Triboon — Fast Self-Hosted Personal Media Server &amp; Native Apps</title>
+  <meta name="description" content="Press Play. Triboon is a fast, self-hosted personal media server and player for your own movies, TV shows, music, and audiobooks — with multi-profile sync, hardware Direct Play, subtitles/CC, AirPlay/Cast, and native apps for Apple, Android, Fire TV, Roku, Windows, LG webOS, Samsung Tizen, and Web.">
   <meta name="theme-color" content="#0A0A0D">
-  <link rel="canonical" href="https://triboon-site.vercel.app/">
+  <link rel="canonical" href="https://triboon.tv/">
   <meta property="og:title" content="Triboon — Press Play. Everything else stays quiet.">
-  <meta property="og:description" content="Self-hosted movies, shows, local libraries, Live TV, music, audiobooks, and synced subtitles. One lightweight container, native apps for every screen.">
+  <meta property="og:description" content="Self-hosted personal media server and player for your movies, shows, music, and audiobooks. Hardware Direct Play, multi-profile sync, subtitles/CC, AirPlay/Cast, and encrypted backups.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://triboon-site.vercel.app/">
-  <meta property="og:image" content="https://triboon-site.vercel.app/assets/screenshots/home.webp">
+  <meta property="og:url" content="https://triboon.tv/">
+  <meta property="og:image" content="https://triboon.tv/assets/screenshots/home.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Triboon — Press Play.">
-  <meta name="twitter:description" content="Fast self-hosted media server with native apps for Android TV, Fire TV, Windows, Apple, Roku, LG webOS, Samsung Tizen, and Web.">
-  <meta name="twitter:image" content="https://triboon-site.vercel.app/assets/screenshots/home.webp">
+  <meta name="twitter:description" content="Fast self-hosted personal media server with native apps for Apple TV, iPhone, iPad, Android TV, Fire TV, Roku, Windows, LG webOS, Samsung Tizen, and Web.">
+  <meta name="twitter:image" content="https://triboon.tv/assets/screenshots/home.webp">
   <link rel="icon" type="image/svg+xml" href="/assets/logo/T-Logo.svg">
   <link rel="apple-touch-icon" href="/assets/logo/triboon-icon.png">
   <link rel="preload" href="/assets/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,14 +35,15 @@
         <a href="#features">Features</a>
         <a href="#platforms">Platforms</a>
         <a href="#host">Self-Host</a>
-        <a href="#faq">FAQ</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
       </nav>
       <div class="topRight">
-        <a class="verBadge" href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener" id="releaseTag" aria-label="Latest release">
+        <span class="verBadge" id="releaseTag" aria-label="Current version">
           <span class="verDot" aria-hidden="true"></span>
           <span id="releaseTagText">v3.6.31</span>
-        </a>
-        <a class="btn btnPrimary btnSm" href="#platforms">Download</a>
+        </span>
+        <a class="btn btnPrimary btnSm" href="#platforms">Get Apps</a>
         <button class="burger" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -53,8 +54,8 @@
       <a href="#platforms">Platforms</a>
       <a href="#host">Self-Host</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/d1same/triboon" target="_blank" rel="noopener">GitHub</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy Policy</a>
     </div>
   </header>
 
@@ -63,25 +64,22 @@
     <section class="hero">
       <div class="wrap">
         <div class="heroHead">
-          <a class="heroPill" href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener">
-            <span class="pillTag">NEW</span>
-            <span id="heroReleaseNote">Triboon v3.6.31 · Live on Amazon Appstore, Roku &amp; Microsoft Store · Roku live search &amp; faster 4K</span>
+          <a class="heroPill" href="#platforms">
+            <span class="pillTag">SELF-HOSTED</span>
+            <span id="heroReleaseNote">Triboon v3.6.31 · Native apps for TV, desktop &amp; mobile · Hardware Direct Play &amp; synced profiles</span>
             <span aria-hidden="true">→</span>
           </a>
           <h1>Press Play.<br>Everything else stays quiet.</h1>
           <p class="heroLead">
-            One lightweight, zero-dependency personal media server for your own movies, shows, music, audiobooks, and Live TV — crafted for the TV remote with native apps on every major screen.
+            One lightweight personal media server and player for your own movies, TV shows, music, and audiobooks — crafted for the TV remote with hardware Direct Play, subtitles/CC, AirPlay &amp; Cast, and native apps on every major screen.
           </p>
           <div class="heroActions">
             <a class="btn btnPrimary btnLg" href="#platforms">
-              <span>Download Apps</span>
+              <span>Get Client Apps</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M5 20h14"/></svg>
             </a>
             <a class="btn btnSecondary btnLg" href="#host">Self-Host Free</a>
-            <a class="btn btnGhost btnLg" href="https://github.com/d1same/triboon" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-              <span>GitHub</span>
-            </a>
+            <a class="btn btnGhost btnLg" href="/support">Support &amp; Setup</a>
           </div>
 
           <div class="statStrip" aria-label="Highlights">
@@ -90,16 +88,16 @@
               <span>TV, desktop, mobile &amp; web</span>
             </div>
             <div class="statItem">
-              <strong>Zero Deps</strong>
-              <span>Native Node 24 server</span>
+              <strong>Direct Play</strong>
+              <span>Hardware-first video &amp; audio</span>
             </div>
             <div class="statItem">
               <strong>Encrypted</strong>
-              <span>All keys stay in <code>/data</code></span>
+              <span>Backup &amp; keys stay in <code>/data</code></span>
             </div>
             <div class="statItem">
-              <strong>MIT Licensed</strong>
-              <span>Open source &amp; zero telemetry</span>
+              <strong>Zero Telemetry</strong>
+              <span>Private household streaming</span>
             </div>
           </div>
         </div>
@@ -107,19 +105,19 @@
         <!-- INTERACTIVE PRODUCT SHOWCASE -->
         <div class="stage">
           <button class="stageFrame" id="heroMediaBtn" type="button" aria-label="View full-size screenshot">
-            <img id="heroShot" src="/assets/screenshots/home.webp" alt="Triboon Home screen in Quiet Graphite" width="1920" height="1080" decoding="async" fetchpriority="high">
+            <img id="heroShot" src="/assets/screenshots/home.webp" alt="Triboon Home screen showing personal open-source movies and shows" width="1920" height="1080" decoding="async" fetchpriority="high">
             <span class="zoomHint" aria-hidden="true">Click to expand</span>
           </button>
           <div class="stageBar">
             <div class="stageTabs" role="tablist" aria-label="Product screens">
-              <button class="stageTab active" type="button" role="tab" aria-selected="true" data-src="/assets/screenshots/home.webp" data-caption="Home — Continue Watching, favorite Live TV &amp; curated rows" data-alt="Triboon Home screen">Home</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/title.webp" data-caption="Title page — logo art, cast, HD trailers &amp; instant warm-up" data-alt="Triboon Title page">Title</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/player.webp" data-caption="Player — clean controls, audio tracks, synced CC &amp; instant seek" data-alt="Triboon Video Player">Player</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/live-tv.webp" data-caption="Live TV — full EPG timeline, channel surfing &amp; PiP guide" data-alt="Triboon Live TV guide">Live TV</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/settings.webp" data-caption="Settings — guided onboarding, playback rules, profiles &amp; display" data-alt="Triboon Settings">Settings</button>
-              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/phone-home.webp" data-caption="Mobile — responsive cover sizes &amp; touch controls on phones" data-alt="Triboon on mobile phone" data-phone="true">Mobile</button>
+              <button class="stageTab active" type="button" role="tab" aria-selected="true" data-src="/assets/screenshots/home.webp" data-caption="Home — personal libraries, Continue Watching &amp; fast resume" data-alt="Triboon Home screen">Home</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/title.webp" data-caption="Title page — artwork, synopsis, seasons, episodes &amp; instant Play" data-alt="Triboon Title page">Title</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/player.webp" data-caption="Player — hardware Direct Play, audio tracks, synced CC &amp; instant seek" data-alt="Triboon Video Player">Player</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/live-tv.webp" data-caption="Guide — clean channel categories, program timeline &amp; PiP" data-alt="Triboon Program Guide">Guide</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/settings.webp" data-caption="Display &amp; Settings — cover sizing, text scale, profiles &amp; encrypted backups" data-alt="Triboon Settings">Settings</button>
+              <button class="stageTab" type="button" role="tab" aria-selected="false" data-src="/assets/screenshots/phone-home.webp" data-caption="Mobile — responsive touch layout, AirPlay/Cast &amp; Picture-in-Picture" data-alt="Triboon on mobile phone" data-phone="true">Mobile</button>
             </div>
-            <span class="stageNote" id="heroScreenCaption">Home — Continue Watching, favorite Live TV &amp; curated rows</span>
+            <span class="stageNote" id="heroScreenCaption">Home — personal libraries, Continue Watching &amp; fast resume</span>
           </div>
         </div>
       </div>
@@ -131,38 +129,38 @@
         <div class="sectionIntro">
           <span class="label">01 / Experience</span>
           <h2>Engineered for speed on every screen in the house.</h2>
-          <p class="sectionLead">Direct play first, instant background warm-up, quiet UI craft, and family-friendly profiles — with zero bloat.</p>
+          <p class="sectionLead">Hardware Direct Play first, quiet remote-ready UI craft, synced family profiles, and encrypted backups — with zero bloat.</p>
         </div>
 
         <div class="splitRow">
           <div class="splitCopy">
-            <span class="miniTag">Instant Startup &amp; Health</span>
+            <span class="miniTag">Hardware Direct Play</span>
             <h3>Starts fast and never loses your place.</h3>
             <p>
-              Opening a title warms up playback in the background so pressing Play starts right away. Smart quality profiles, server-wide and per-user transcode controls, and bitrate rules pick the best compatible stream for every screen — preferring direct play first, then hardware-friendly remux, then transcode, with automatic mid-stream recovery at the exact second.
+              Your own local movies and TV shows play straight from disk or NAS using stable file keys, so organizing a folder or adding new episodes never breaks Continue Watching or Up Next.
             </p>
             <p>
-              Your own local movies and shows play straight from disk or NAS using stable file keys, so renaming a folder or adding episodes never breaks Continue Watching or Up Next.
+              Triboon selects the best compatible stream for every screen automatically — preferring native hardware Direct Play first, then lightweight container remux, then adaptive transcode when a screen needs it.
             </p>
           </div>
-          <figure class="splitMedia" data-zoom="/assets/screenshots/title.webp" data-caption="Title page — logo art, cast, HD trailers, and instant Play">
-            <img src="/assets/screenshots/title.webp" alt="Triboon title page with logo art and cast" loading="lazy" decoding="async" width="1920" height="1080">
+          <figure class="splitMedia" data-zoom="/assets/screenshots/title.webp" data-caption="Title page — artwork, synopsis, seasons, episodes, and instant Play">
+            <img src="/assets/screenshots/title.webp" alt="Triboon title details page" loading="lazy" decoding="async" width="1920" height="1080">
           </figure>
         </div>
 
         <div class="splitRow splitFlip">
           <div class="splitCopy">
-            <span class="miniTag">Live TV, EPG &amp; Surfing</span>
-            <h3>A real living-room guide, not a channel dump.</h3>
+            <span class="miniTag">AirPlay, Cast &amp; Living-Room Craft</span>
+            <h3>Seamless across TVs, phones, tablets, and desktops.</h3>
             <p>
-              Connect your own TV tuners and M3U lineups — each with its own XMLTV program guide, categories, favorites, and tuner cap. Flip channels directly (<code>Ch-</code> / <code>Ch+</code>) on Web, Android TV, Fire TV, Windows, Apple TV, and Roku, browse the guide in PiP, or watch multiple channels side-by-side in Multiview.
+              Start a movie on your iPhone, iPad, or Android phone, cast effortlessly via AirPlay or Google Cast, multitask with native Picture-in-Picture, or sign in to any TV in seconds using a 6-digit Quick Connect code.
             </p>
             <p>
-              When a new viewer reaches your tuner or lineup connection limit, Triboon cleanly hands off the oldest stream instead of dropping active rooms unpredictably.
+              Connect personal OTA network tuners for clean living-room program guides, favorites, and Picture-in-Picture browsing alongside your personal libraries.
             </p>
           </div>
-          <figure class="splitMedia" data-zoom="/assets/screenshots/live-tv.webp" data-caption="Live TV — categories, channels, and now-line timeline">
-            <img src="/assets/screenshots/live-tv.webp" alt="Triboon Live TV EPG guide" loading="lazy" decoding="async" width="1920" height="1080">
+          <figure class="splitMedia" data-zoom="/assets/screenshots/live-tv.webp" data-caption="Guide — clean categories, channels, and now-line timeline">
+            <img src="/assets/screenshots/live-tv.webp" alt="Triboon program guide view" loading="lazy" decoding="async" width="1920" height="1080">
           </figure>
         </div>
 
@@ -172,23 +170,15 @@
             <span class="bentoKicker">Profiles &amp; Kids</span>
             <h3>Who’s watching? Built for whole households.</h3>
             <p>
-              Prompt a startup profile picker whenever multiple profiles exist (with a per-device skip toggle). Separate watch history, PIN locks, server-enforced G / PG / PG-13 / R parental rating caps, per-profile admin roles &amp; Live TV access, quality caps, and daily-fresh Kids shelves keep everyone’s screen clean.
+              Prompt a startup profile picker whenever multiple profiles exist (with a per-device skip toggle). Separate watch history, PIN locks, server-enforced G / PG / PG-13 / R parental rating caps, per-user quality limits, and dedicated Kids shelves keep everyone’s screen clean.
             </p>
           </article>
 
           <article class="bentoCard">
-            <span class="bentoKicker">HD Trailers</span>
-            <h3>Crisp 1080p previews with real controls.</h3>
+            <span class="bentoKicker">Subtitles &amp; Audio</span>
+            <h3>Clear captions and multi-track audio.</h3>
             <p>
-              Prefers direct muxed HD MP4 streams with hover/focus warm-up, pause/replay, mute/unmute, multi-clip switching, fullscreen, and full D-pad &amp; keyboard shortcuts.
-            </p>
-          </article>
-
-          <article class="bentoCard">
-            <span class="bentoKicker">Smart Playback &amp; Captions</span>
-            <h3>Remembers your tracks, skips the filler.</h3>
-            <p>
-              Per-series audio &amp; subtitle language memory, chapter-based Skip Intro / Recap / Credits, playback sleep timers, automatic <code>alass</code> caption sync, and live-preview subtitle sizing across every screen.
+              Per-series audio and subtitle language memory, chapter-based Skip Intro / Credits, sleep timers, automatic caption alignment, and live-preview Small / Medium / Large subtitle sizing.
             </p>
           </article>
 
@@ -196,15 +186,23 @@
             <span class="bentoKicker">Music &amp; Audiobooks</span>
             <h3>More than movies and TV.</h3>
             <p>
-              Personal music &amp; Free Classics audiobooks, chapter &amp; speed resume, sleep timers, lock-screen media controls, and a cross-page mini-player with 1-tap Stop that auto-pauses when video starts.
+              Personal music and audiobooks with chapter navigation, playback speed memory, sleep timers, lock-screen media controls, and a cross-page mini-player that auto-pauses when video starts.
             </p>
           </article>
 
           <article class="bentoCard">
-            <span class="bentoKicker">Guided Setup</span>
-            <h3>Live checks before you save.</h3>
+            <span class="bentoKicker">Encrypted Backup &amp; Restore</span>
+            <h3>Portable, private server state.</h3>
             <p>
-              First-run Host Onboarding walks you through local libraries, metadata, subtitles, and TV tuners with live checks before saving. Family members never see a single API key or admin password.
+              Export a passphrase-encrypted backup of your accounts, profiles, watch history, and settings in one click — and restore cleanly onto a new machine with an automatic pre-restore safety snapshot.
+            </p>
+          </article>
+
+          <article class="bentoCard">
+            <span class="bentoKicker">Guided Server Setup</span>
+            <h3>Ready in minutes on your hardware.</h3>
+            <p>
+              First-run setup walks server owners through creating an admin account, adding personal local media folders, and inviting household members. Viewers never see server credentials.
             </p>
           </article>
         </div>
@@ -216,9 +214,9 @@
       <div class="wrap">
         <div class="sectionHeadRow">
           <div class="sectionIntro">
-            <span class="label">02 / Platforms &amp; Downloads</span>
-            <h2>Every screen, native controls, verified builds.</h2>
-            <p class="sectionLead">Direct installers for Android and Windows, dedicated TV store builds across every living-room OS, plus full Web &amp; Jellyfin compatibility.</p>
+            <span class="label">02 / Platforms &amp; Client Apps</span>
+            <h2>Every screen, native controls, store-ready builds.</h2>
+            <p class="sectionLead">Native apps across Apple, Android, Amazon Fire TV, Roku, Windows, LG webOS, Samsung Tizen, and Web — connecting straight to your own server.</p>
           </div>
           <div class="filterBar" role="tablist" aria-label="Filter platforms">
             <button class="filterBtn active" type="button" role="tab" aria-selected="true" data-filter="all">All (8)</button>
@@ -228,28 +226,45 @@
         </div>
 
         <div class="platformGrid" id="platformGrid">
-          <!-- 1. Android TV & Phone -->
+          <!-- 1. Apple TV, iPhone & iPad -->
+          <article class="platCard platFeatured" data-cat="tv desktop">
+            <div class="platTop">
+              <div class="platIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 18.5h4"/></svg>
+              </div>
+              <span class="statusPill statusLive">Apple Native</span>
+            </div>
+            <h3>Apple TV, iPhone &amp; iPad</h3>
+            <p class="platSub">Native SwiftUI tvOS &amp; iOS · AVPlayer · AirPlay · PiP</p>
+            <p class="platDesc">
+              Native AVPlayer playback with 4K HDR/Dolby Vision copy-remux, AirPlay, Picture-in-Picture, lock-screen background audio controls, Apple TV Top Shelf, Siri Voice Search, and 6-digit Quick Connect sign-in.
+            </p>
+            <div class="platLinks">
+              <a class="btn btnPrimary btnSm" href="/support">Apple Setup &amp; Help</a>
+            </div>
+          </article>
+
+          <!-- 2. Android TV & Phone -->
           <article class="platCard platFeatured" data-cat="tv desktop">
             <div class="platTop">
               <div class="platIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               </div>
-              <span class="statusPill statusLive">Play Beta + APK</span>
+              <span class="statusPill statusLive">Google Play Beta</span>
             </div>
             <h3>Android TV &amp; Android Phone</h3>
             <p class="platSub">Shield · Onn · Chromecast · Google TV · Phones &amp; Tablets</p>
             <p class="platDesc">
-              One universal app for TV remotes and touch screens with native Media3/ExoPlayer 4K HDR &amp; Live TV EPG. Install directly via APK, or get automatic Google Play updates via Closed Testing (join the tester group first, then opt in on Play; uninstall sideloaded APK before switching).
+              One universal app for TV remotes and touch screens with hardware-accelerated Media3 / ExoPlayer playback, Google Cast, Picture-in-Picture, voice search, and automatic Google Play updates.
             </p>
             <div class="platLinks">
-              <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/triboon.apk">Download triboon.apk</a>
-              <a class="btn btnSecondary btnSm" href="https://groups.google.com/g/triboon-testers" target="_blank" rel="noopener">1. Join Tester Group</a>
+              <a class="btn btnPrimary btnSm" href="https://groups.google.com/g/triboon-testers" target="_blank" rel="noopener">1. Join Tester Group</a>
               <a class="textLink" href="https://play.google.com/apps/testing/app.triboon.tv" target="_blank" rel="noopener">2. Opt in on Play →</a>
             </div>
           </article>
 
-          <!-- 2. Windows 10/11 Desktop -->
-          <article class="platCard platFeatured" data-cat="desktop">
+          <!-- 3. Windows 10/11 Desktop -->
+          <article class="platCard" data-cat="desktop">
             <div class="platTop">
               <div class="platIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5 11 4.3v7.2H3V5.5zm9.5-1.4L21 3v8.5h-8.5V4.1zM3 12.8h8v7.1l-8-1.2v-5.9zm9.5 0H21V21l-8.5-1.1v-7.1z"/></svg>
@@ -257,17 +272,16 @@
               <span class="statusPill statusLive">Microsoft Store</span>
             </div>
             <h3>Windows 10 / 11 Desktop</h3>
-            <p class="platSub">Official Microsoft Store app · Native Tauri + libmpv</p>
+            <p class="platSub">Official Microsoft Store app · Hardware GPU Decode</p>
             <p class="platDesc">
-              Hardware GPU decoding (NVIDIA, AMD, Intel), HDR output, scalable libmpv subtitles, Live TV PiP guide, Chromecast casting, and automatic Microsoft Store updates with zero SmartScreen warnings.
+              Hardware GPU decoding (NVIDIA, AMD, Intel), HDR output, crisp scalable subtitles, Google Cast support, and automatic Microsoft Store updates with zero SmartScreen warnings.
             </p>
             <div class="platLinks">
               <a class="btn btnPrimary btnSm" href="https://apps.microsoft.com/detail/9N12LTV21B88" target="_blank" rel="noopener">Get on Microsoft Store</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Client.exe">Direct Client.exe</a>
             </div>
           </article>
 
-          <!-- 3. Amazon Fire TV -->
+          <!-- 4. Amazon Fire TV -->
           <article class="platCard" data-cat="tv">
             <div class="platTop">
               <div class="platIcon" aria-hidden="true">
@@ -278,15 +292,14 @@
             <h3>Amazon Fire TV</h3>
             <p class="platSub">Official Amazon Appstore app · Fire TV Stick &amp; Cube</p>
             <p class="platDesc">
-              Dedicated GMS-free Amazon Appstore build with Fire TV remote navigation, native Media3/ExoPlayer 4K HDR playback, Quick Connect sign-in, and automatic Amazon Appstore updates.
+              Dedicated Fire OS app with Fire TV remote navigation, hardware-accelerated Media3 / ExoPlayer playback, Quick Connect sign-in, and automatic Amazon Appstore updates.
             </p>
             <div class="platLinks">
               <a class="btn btnPrimary btnSm" href="https://www.amazon.com/dp/B0GZGF3LSG" target="_blank" rel="noopener">Get on Amazon Appstore</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/releases/latest/download/triboon.apk">Direct APK</a>
             </div>
           </article>
 
-          <!-- 4. Roku -->
+          <!-- 5. Roku -->
           <article class="platCard" data-cat="tv">
             <div class="platTop">
               <div class="platIcon" aria-hidden="true">
@@ -297,30 +310,10 @@
             <h3>Roku TV &amp; Streaming Sticks</h3>
             <p class="platSub">Official Roku Channel · Native BrightScript / SceneGraph</p>
             <p class="platDesc">
-              Live inline search suggestions &amp; posters as you type, fast MPEG-TS HLS playback, startup profile picker, Live TV EPG guide &amp; channel surfing, and automatic Roku updates.
+              100% native Roku interface with inline live search, fast Direct Play and HLS playback, startup profile picker, multi-profile resume sync, and automatic Roku updates.
             </p>
             <div class="platLinks">
               <a class="btn btnPrimary btnSm" href="https://channelstore.roku.com/details/c1521958c602d3a247dad15053907a58:6f4d2aa905550b8881e87ed853708d73/triboon" target="_blank" rel="noopener">Add on Roku Store</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/blob/main/clients/roku/ROKU_STORE_LISTING.md" target="_blank" rel="noopener">Roku guide</a>
-            </div>
-          </article>
-
-          <!-- 5. Apple TV, iPhone & iPad -->
-          <article class="platCard" data-cat="tv desktop">
-            <div class="platTop">
-              <div class="platIcon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 18.5h4"/></svg>
-              </div>
-              <span class="statusPill">Native + PWA</span>
-            </div>
-            <h3>Apple TV, iPhone &amp; iPad</h3>
-            <p class="platSub">Native SwiftUI tvOS/iOS (AVPlayer) · Instant Safari PWA</p>
-            <p class="platDesc">
-              Add your server to Home Screen on iPhone/iPad today for full-screen playback &amp; AirPlay, or build the native tvOS &amp; iOS apps with startup profile picker and Live TV surfing.
-            </p>
-            <div class="platLinks">
-              <a class="btn btnSecondary btnSm" href="https://github.com/d1same/triboon/blob/main/clients/apple/README.md" target="_blank" rel="noopener">Apple docs</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/blob/main/clients/apple/TESTFLIGHT_SETUP.md" target="_blank" rel="noopener">TestFlight setup</a>
             </div>
           </article>
 
@@ -330,16 +323,15 @@
               <div class="platIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 21h10"/></svg>
               </div>
-              <span class="statusPill">webOS IPK</span>
+              <span class="statusPill">LG webOS</span>
             </div>
             <h3>LG webOS Smart TVs</h3>
-            <p class="platSub">Native .ipk app · 1920px TV layout &amp; Magic Remote</p>
+            <p class="platSub">Native webOS TV app · Magic Remote &amp; D-pad</p>
             <p class="platDesc">
-              Full TV-tuned Quiet Graphite interface packaged as a native LG webOS <code>.ipk</code> with hardware Back/media key handling, DTS-safe audio caps, and automated CI builds.
+              TV-tuned Quiet Graphite interface built for LG Smart TVs with Magic Remote support, hardware Back and media transport keys, and DTS-safe audio compatibility.
             </p>
             <div class="platLinks">
-              <a class="btn btnSecondary btnSm" href="https://github.com/d1same/triboon/blob/main/clients/webos/WEBOS_STORE_LISTING.md" target="_blank" rel="noopener">webOS guide</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/actions/workflows/webos.yml" target="_blank" rel="noopener">webOS CI</a>
+              <a class="btn btnSecondary btnSm" href="/support">Setup &amp; Support</a>
             </div>
           </article>
 
@@ -349,20 +341,19 @@
               <div class="platIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 21h6M12 18v3"/></svg>
               </div>
-              <span class="statusPill">Tizen WGT</span>
+              <span class="statusPill">Samsung Tizen</span>
             </div>
             <h3>Samsung Tizen TVs</h3>
-            <p class="platSub">Native .wgt package · Samsung remote support</p>
+            <p class="platSub">Native Tizen TV app · Samsung Smart Remote</p>
             <p class="platDesc">
-              Dedicated Samsung Tizen TV package with native remote navigation and automated Seller Office <code>.wgt</code> builds — plus instant Jellyfin-mode fallback if preferred.
+              Dedicated Samsung Smart TV app with remote directional navigation, hardware Return and media keys, and crisp 4K hardware playback.
             </p>
             <div class="platLinks">
-              <a class="btn btnSecondary btnSm" href="https://github.com/d1same/triboon/blob/main/clients/tizen/TIZEN_STORE_LISTING.md" target="_blank" rel="noopener">Tizen guide</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/actions/workflows/tizen.yml" target="_blank" rel="noopener">Tizen CI</a>
+              <a class="btn btnSecondary btnSm" href="/support">Setup &amp; Support</a>
             </div>
           </article>
 
-          <!-- 8. Web & Jellyfin Clients -->
+          <!-- 8. Web & Companion Clients -->
           <article class="platCard" data-cat="tv desktop">
             <div class="platTop">
               <div class="platIcon" aria-hidden="true">
@@ -370,37 +361,36 @@
               </div>
               <span class="statusPill statusLive">Built-in</span>
             </div>
-            <h3>Web &amp; Jellyfin Clients</h3>
-            <p class="platSub">Chrome · Safari · Firefox · Infuse · Swiftfin · Kodi</p>
+            <h3>Web &amp; Companion Clients</h3>
+            <p class="platSub">Chrome · Safari · Firefox · Infuse · Swiftfin</p>
             <p class="platDesc">
-              Open your server URL in any browser with zero install, or flip on built-in Jellyfin API compatibility in Settings to connect Infuse, Swiftfin, or any third-party Jellyfin client.
+              Open your server URL in any modern browser with zero install, or enable standard Jellyfin API compatibility in Settings to connect Infuse, Swiftfin, and other personal media players.
             </p>
             <div class="platLinks">
-              <a class="btn btnSecondary btnSm" href="https://github.com/d1same/triboon/blob/main/docs-setup.md" target="_blank" rel="noopener">Setup guide</a>
-              <a class="textLink" href="https://github.com/d1same/triboon#readme" target="_blank" rel="noopener">All docs</a>
+              <a class="btn btnSecondary btnSm" href="/support">Connection Guide</a>
             </div>
           </article>
         </div>
 
         <div class="verifyStrip">
           <div class="verifyText">
-            <strong>Verify every download.</strong> Official store builds on Amazon Appstore, Roku Channel Store, and Microsoft Store — plus signed Android APKs, immutable container tags on GHCR, and a matching SHA-256 checksum manifest.
+            <strong>Strictly a personal media client.</strong> Triboon does not host, provide, or include any movies, shows, or live channels — connect exclusively to your own self-hosted Triboon server.
           </div>
           <div class="verifyLinks">
-            <a class="textLink" href="https://github.com/d1same/triboon/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
-            <a class="textLink" href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener">Release notes →</a>
+            <a class="textLink" href="/privacy">Privacy Policy</a>
+            <a class="textLink" href="/support">Support →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SELF-HOSTING & CLOUD -->
+    <!-- SELF-HOSTING -->
     <section class="block blockBorder" id="host">
       <div class="wrap">
         <div class="sectionIntro">
-          <span class="label">03 / Server &amp; Hosting</span>
+          <span class="label">03 / Self-Hosted Server</span>
           <h2>Up and running in 60 seconds.</h2>
-          <p class="sectionLead">Run Triboon free on Windows, Linux, macOS, Docker, Compose YAML, or Unraid — one command or one click, zero external databases.</p>
+          <p class="sectionLead">Run Triboon free on Linux, macOS, Windows, Docker, or Unraid — one lightweight container, zero external databases.</p>
         </div>
 
         <div class="hostSplit">
@@ -408,7 +398,7 @@
           <div class="pane">
             <div class="paneHead">
               <h3>Self-Host Free</h3>
-              <span class="monoMeta">Docker · YAML · Unraid · Windows</span>
+              <span class="monoMeta">Docker · Compose · Unraid · Windows</span>
             </div>
             <p class="paneLead">
               Single container with Node 24, <code>ffmpeg</code>, and automatic caption sync bundled. Multi-arch <code>linux/amd64</code> &amp; <code>linux/arm64</code>.
@@ -417,17 +407,16 @@
             <div class="tabBar" role="tablist" aria-label="Install method">
               <button class="tabBtn active" type="button" role="tab" aria-selected="true" data-panel="panel-quick">1-Line Script</button>
               <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-docker">Docker</button>
-              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">YAML</button>
+              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-compose">Compose YAML</button>
               <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-unraid">Unraid</button>
-              <button class="tabBtn" type="button" role="tab" aria-selected="false" data-panel="panel-win">Windows</button>
             </div>
 
             <div class="tabPanel" id="panel-quick">
               <div class="codeWrap">
-                <pre><code id="cmd-install-sh">curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code></pre>
+                <pre><code id="cmd-install-sh">curl -fsSL https://triboon.tv/install.sh | sh</code></pre>
                 <button class="copyBtn" type="button" data-copy="cmd-install-sh">Copy</button>
               </div>
-              <p class="paneFoot">Works on Ubuntu, Debian, macOS, Raspberry Pi, or any Docker VPS. <a class="inlineLink" href="/install.sh" target="_blank" rel="noopener">Inspect install.sh →</a></p>
+              <p class="paneFoot">Works on Ubuntu, Debian, macOS, Raspberry Pi, or any Docker host. <a class="inlineLink" href="/install.sh" target="_blank" rel="noopener">Inspect install.sh →</a></p>
             </div>
 
             <div class="tabPanel" id="panel-docker" hidden>
@@ -435,10 +424,11 @@
                 <pre><code id="cmd-docker">docker run -d --name triboon --restart unless-stopped \
   -p 7777:7777 \
   -v triboon-data:/data \
+  -v /path/to/media:/media:ro \
   ghcr.io/d1same/triboon:latest</code></pre>
                 <button class="copyBtn" type="button" data-copy="cmd-docker">Copy</button>
               </div>
-              <p class="paneFoot">Open <code>http://localhost:7777</code> to create your admin account. <a class="inlineLink" href="https://github.com/d1same/triboon/pkgs/container/triboon" target="_blank" rel="noopener">View GHCR package →</a></p>
+              <p class="paneFoot">Open <code>http://localhost:7777</code> in a desktop browser to create your admin account and scan your media folders.</p>
             </div>
 
             <div class="tabPanel" id="panel-compose" hidden>
@@ -452,7 +442,7 @@
       - "7777:7777"
     volumes:
       - triboon-data:/data
-      # - /path/to/media:/media:ro
+      - /path/to/media:/media:ro
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -470,50 +460,42 @@ volumes:
 
             <div class="tabPanel" id="panel-unraid" hidden>
               <div class="codeWrap">
-                <pre><code id="cmd-unraid">https://raw.githubusercontent.com/d1same/triboon/main/unraid/triboon.xml</code></pre>
-                <button class="copyBtn" type="button" data-copy="cmd-unraid">Copy URL</button>
+                <pre><code id="cmd-unraid">Repository: ghcr.io/d1same/triboon:latest
+WebUI Port: 7777
+AppData:    /mnt/user/appdata/triboon → /data
+Media:      /mnt/user/media → /media (Read Only)</code></pre>
+                <button class="copyBtn" type="button" data-copy="cmd-unraid">Copy</button>
               </div>
-              <p class="paneFoot">Map <code>/data</code> to <code>/mnt/user/appdata/triboon</code> and optional media shares to <code>/media</code>.</p>
-            </div>
-
-            <div class="tabPanel" id="panel-win" hidden>
-              <p class="winNote">
-                One-click Windows installer bundling Node 24, ffmpeg, and automatic caption sync. Runs as an auto-starting Windows service on port <code>7777</code> and updates in place right from <strong>Settings → Server settings → Status</strong>.
-              </p>
-              <div class="paneActions">
-                <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Download Windows-Server.exe</a>
-                <a class="textLink" href="https://github.com/d1same/triboon/blob/main/docs-setup.md" target="_blank" rel="noopener">Setup guide →</a>
-              </div>
+              <p class="paneFoot">Add a container in Unraid Docker with the paths above, then open <code>http://&lt;unraid-ip&gt;:7777</code>.</p>
             </div>
           </div>
 
-          <!-- DIRECT INSTALLERS & READY FILES -->
+          <!-- SERVER HIGHLIGHTS -->
           <div class="pane paneCloud" id="quickinstall">
             <div class="paneHead">
-              <h3>Ready-to-Run Downloads</h3>
-              <span class="statusPill statusLive">Free · Open Source</span>
+              <h3>Private by Design</h3>
+              <span class="statusPill statusLive">Free · Self-Hosted</span>
             </div>
             <p class="paneLead">
-              Zero external databases, zero subscriptions. Grab the Windows installer or Compose YAML and connect all your screens in minutes.
+              Zero external databases, zero subscriptions, and zero cloud accounts required. Your media and watch history stay inside your home.
             </p>
             <dl class="factList">
               <div>
-                <dt>Windows Server</dt>
-                <dd>One-click <code>.exe</code> runs Triboon as an auto-starting background service on port <code>7777</code></dd>
+                <dt>Local Folders &amp; NAS Shares</dt>
+                <dd>Mount read-only movie, TV show, music, and audiobook folders with automatic NFO metadata and fast scanning</dd>
               </div>
               <div>
-                <dt>Docker Compose &amp; Portainer</dt>
-                <dd>Download our ready-to-run <code>docker-compose.yml</code> with persistent <code>/data</code> storage</dd>
+                <dt>Encrypted at Rest</dt>
+                <dd>Server configuration, accounts, and portable backups are encrypted inside <code>/data</code> and never shared with clients</dd>
               </div>
               <div>
-                <dt>Private &amp; Encrypted</dt>
-                <dd>Your API keys and passwords stay encrypted at rest on your own server — never shared with clients</dd>
+                <dt>Instant Multi-Device Sync</dt>
+                <dd>Continue Watching, Watchlist, and per-profile preferences stay synced across every TV, phone, tablet, and desktop</dd>
               </div>
             </dl>
             <div class="paneActions">
-              <a class="btn btnPrimary btnSm" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Windows 1-Click .exe</a>
-              <a class="btn btnSecondary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download YAML</a>
-              <a class="textLink" href="https://github.com/d1same/triboon/blob/main/docs-setup.md" target="_blank" rel="noopener">Setup guide →</a>
+              <a class="btn btnPrimary btnSm" href="/docker-compose.yml" download="docker-compose.yml">Download Compose YAML</a>
+              <a class="btn btnSecondary btnSm" href="/support">Setup Guide</a>
             </div>
           </div>
         </div>
@@ -526,32 +508,28 @@ volumes:
         <div class="faqSide">
           <span class="label">04 / FAQ</span>
           <h2>Straight answers.</h2>
-          <p class="faqNote">Everything you need to know about privacy, hosting, and updates.</p>
+          <p class="faqNote">Everything you need to know about privacy, self-hosting, and client updates.</p>
         </div>
         <div class="faqItems">
           <details class="faq" open>
-            <summary>Does Triboon provide movies, shows, or Live TV channels?</summary>
-            <p>No. Triboon is strictly personal media server software for your own legally obtained media, local folders, NAS shares, metadata, subtitles, Trakt sync, and personal TV tuners. Triboon never hosts, bundles, or sells content.</p>
+            <summary>Does Triboon provide movies, shows, or live channels?</summary>
+            <p>No. Triboon is strictly personal media server and player software for your own legally obtained media, local folders, NAS shares, personal music, audiobooks, and personal OTA tuners. Triboon never hosts, bundles, or sells content.</p>
           </details>
           <details class="faq">
-            <summary>Do family members ever see my API keys or passwords?</summary>
-            <p>Never. Admin integration keys and server settings are stored encrypted inside your server’s <code>/data</code> volume. Other users sign in with their own profile, optional PIN, or TV Quick Connect code.</p>
+            <summary>Do family members ever see server credentials or admin settings?</summary>
+            <p>Never. Server settings are stored encrypted inside your server’s <code>/data</code> volume and restricted to administrators. Household members sign in with their own profile, optional PIN, or 6-digit Quick Connect code.</p>
           </details>
           <details class="faq">
-            <summary>How do updates work on Fire TV, Roku, Windows, Android, and Docker?</summary>
-            <p>Store installs on Amazon Fire TV, Roku, and Microsoft Store update automatically through their store. Direct Android APK installs verify signatures and update in one tap, packaged Windows Server installs update in place from <strong>Settings → Server settings → Status</strong> via checksum-verified bundles, and Docker users pull <code>ghcr.io/d1same/triboon:latest</code>.</p>
+            <summary>How do client app updates work?</summary>
+            <p>Store installs on Apple App Store / TestFlight, Google Play, Amazon Fire TV, Roku Channel Store, Microsoft Store, LG Content Store, and Samsung Apps update automatically through their official store. Docker hosts pull <code>ghcr.io/d1same/triboon:latest</code>.</p>
           </details>
           <details class="faq">
-            <summary>Can I use existing Jellyfin apps like Infuse or Swiftfin?</summary>
-            <p>Yes. Toggle Jellyfin compatibility on in Settings and point Infuse, Swiftfin, Jellyfin Android TV, or Kodi straight at your Triboon server URL.</p>
+            <summary>Can I use companion media players like Infuse or Swiftfin?</summary>
+            <p>Yes. Enable standard Jellyfin API compatibility in Settings and connect Infuse, Swiftfin, or official Jellyfin client apps directly to your Triboon server URL.</p>
           </details>
           <details class="faq">
-            <summary>What is the fastest way to install Triboon?</summary>
-            <p>On Windows, download and run the 1-click <a class="inlineLink" href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Triboon-Windows-Server.exe</a> installer. On Linux, macOS, or a VPS with Docker, run <code>curl -fsSL https://triboon-site.vercel.app/install.sh | sh</code> or download our ready-to-run <a class="inlineLink" href="/docker-compose.yml" download="docker-compose.yml">docker-compose.yml</a>.</p>
-          </details>
-          <details class="faq">
-            <summary>How do I request a feature or report a bug?</summary>
-            <p>Use our GitHub <a class="inlineLink" href="https://github.com/d1same/triboon/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Feature request</a> or <a class="inlineLink" href="https://github.com/d1same/triboon/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Bug report</a> forms — pick your platform and tell us what would make Triboon better.</p>
+            <summary>Where can I get help or read the Privacy Policy?</summary>
+            <p>Visit our <a class="inlineLink" href="/support">Support page</a> for setup guides and troubleshooting, or review our <a class="inlineLink" href="/privacy">Privacy Policy</a>.</p>
           </details>
         </div>
       </div>
@@ -563,38 +541,32 @@ volumes:
       <div class="footerCols">
         <div class="footerBrand">
           <img src="/assets/logo/triboon.svg" alt="Triboon" width="110" height="25">
-          <p>Open-source self-hosted media server software (MIT). Built for your own legally obtained local libraries, NAS shares, and personal TV tuners.</p>
+          <p>Self-hosted personal media server and player built for your own legally obtained local libraries, NAS shares, music, and audiobooks.</p>
         </div>
         <div class="footerCol">
-          <h4>Downloads</h4>
+          <h4>Client Stores</h4>
           <a href="https://www.amazon.com/dp/B0GZGF3LSG" target="_blank" rel="noopener">Amazon Fire TV (Appstore)</a>
           <a href="https://channelstore.roku.com/details/c1521958c602d3a247dad15053907a58:6f4d2aa905550b8881e87ed853708d73/triboon" target="_blank" rel="noopener">Roku Channel Store</a>
           <a href="https://apps.microsoft.com/detail/9N12LTV21B88" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
-          <a href="https://github.com/d1same/triboon/releases/latest/download/triboon.apk">Android Universal APK</a>
           <a href="https://groups.google.com/g/triboon-testers" target="_blank" rel="noopener">Android (Google Play Beta)</a>
-          <a href="https://github.com/d1same/triboon/releases/latest/download/Triboon-Windows-Server.exe">Windows Server Installer</a>
-          <a href="https://github.com/d1same/triboon/pkgs/container/triboon" target="_blank" rel="noopener">Docker Image (GHCR)</a>
         </div>
         <div class="footerCol">
-          <h4>Documentation</h4>
-          <a href="https://github.com/d1same/triboon" target="_blank" rel="noopener">GitHub Repository</a>
-          <a href="https://github.com/d1same/triboon/releases/latest" target="_blank" rel="noopener">Latest Release</a>
-          <a href="https://github.com/d1same/triboon/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Request a Feature</a>
-          <a href="https://github.com/d1same/triboon/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a Bug</a>
-          <a href="https://github.com/d1same/triboon/blob/main/docs-setup.md" target="_blank" rel="noopener">Setup Guide</a>
-          <a href="https://github.com/d1same/triboon/blob/main/docs-app-updates.md" target="_blank" rel="noopener">App Updates</a>
+          <h4>Resources</h4>
+          <a href="#features">Features</a>
+          <a href="#platforms">Supported Platforms</a>
+          <a href="#host">Self-Host with Docker</a>
+          <a href="/docker-compose.yml" download="docker-compose.yml">Docker Compose YAML</a>
         </div>
         <div class="footerCol">
-          <h4>Trust &amp; Legal</h4>
-          <a href="https://github.com/d1same/triboon/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
-          <a href="https://github.com/d1same/triboon/blob/main/TERMS.md" target="_blank" rel="noopener">Terms</a>
-          <a href="https://github.com/d1same/triboon/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
-          <a href="https://github.com/d1same/triboon/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+          <h4>Trust &amp; Support</h4>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/support">Support &amp; Setup</a>
+          <a href="mailto:support@triboon.tv">support@triboon.tv</a>
         </div>
       </div>
       <div class="footerBottom">
-        <span>Triboon — Self-hosted media server</span>
-        <a href="https://github.com/d1same/triboon/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">Verify SHA256SUMS.txt</a>
+        <span>Triboon — Self-hosted personal media server &amp; player</span>
+        <span>Zero ads · Zero tracking · Connects only to your server</span>
       </div>
     </div>
   </footer>
